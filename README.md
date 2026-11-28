@@ -12,18 +12,21 @@ App Android: https://github.com/snlopezml/ToDoList
 | Java | 21 |
 | Spring Boot | 4.1 |
 | Spring Data JPA | Hibernate |
-| Base de datos | H2 (modo archivo) |
+| Base de datos | H2 (modo archivo) en la PC, PostgreSQL en la nube |
+| Seguridad | Tokens de sesión + BCrypt (`spring-security-crypto`) |
 | Build | Maven (incluye `mvnw`) |
 
 ## Estructura
 
 ```
 src/main/java/com/todolist/todolistbackend/
-├── ToDoListBackendApplication.java   Punto de entrada
-├── model/Tarea.java                  Entidad (tabla "tareas")
-├── repository/TareaRepository.java   Acceso a datos
-├── controller/TareaController.java   Endpoints REST
-└── config/TiempoRespuestaFilter.java Registro de tiempos de respuesta
+├── ToDoListBackendApplication.java     Punto de entrada
+├── model/                              Entidades: Usuario, Sesion, Tarea, Solicitud
+├── repository/                         Acceso a datos (Spring Data JPA)
+├── dto/                                Datos que viajan entre la app y el servidor
+├── service/SesionService.java          Crea y valida los tokens de sesión
+├── controller/                         Endpoints REST (auth, tareas, solicitudes, compartidas)
+└── config/                             Seguridad, errores y registro de tiempos
 ```
 
 ## Cómo correrlo
@@ -34,14 +37,47 @@ src/main/java/com/todolist/todolistbackend/
 
 Desde la terminal: `./mvnw spring-boot:run` (en Windows: `mvnw.cmd spring-boot:run`).
 
+## Usuarios y seguridad
+
+- Cada persona crea su cuenta con **usuario y contraseña**. La contraseña se guarda cifrada con **BCrypt**.
+- Al iniciar sesión el servidor entrega un **token** (vence a los 30 días). La app lo envía en cada petición:
+  `Authorization: Bearer TOKEN`
+- Sin token válido, la API responde **401**.
+- Cada quien ve **solo sus tareas**. Para ver las de otra persona hay que enviarle una **solicitud**; si la acepta, se pueden ver sus tareas en modo solo lectura. Ella puede quitar el acceso cuando quiera.
+
 ## Endpoints
+
+Los errores responden con un JSON: `{ "mensaje": "..." }`
+
+**Cuenta** (sin token: registro e inicio de sesión)
+
+| Método | Ruta | Acción |
+|---|---|---|
+| POST | `/api/auth/registro` | Crear cuenta `{ usuario, nombre, contrasena }` → `{ token, usuario }` |
+| POST | `/api/auth/login` | Iniciar sesión `{ usuario, contrasena }` → `{ token, usuario }` |
+| GET | `/api/auth/yo` | Datos del usuario actual |
+| POST | `/api/auth/salir` | Cerrar sesión |
+
+**Tareas propias**
 
 | Método | Ruta | Acción | Respuestas |
 |---|---|---|---|
-| GET | `/api/tareas` | Listar tareas | 200 |
+| GET | `/api/tareas` | Listar mis tareas | 200 |
 | POST | `/api/tareas` | Crear tarea | 200, 400 si el texto está vacío |
-| PUT | `/api/tareas/{id}` | Actualizar tarea | 200, 400, 404 si no existe |
-| DELETE | `/api/tareas/{id}` | Eliminar tarea | 204, 404 si no existe |
+| PUT | `/api/tareas/{id}` | Actualizar tarea | 200, 400, 404 si no existe o no es mía |
+| DELETE | `/api/tareas/{id}` | Eliminar tarea | 204, 404 |
+
+**Compartir**
+
+| Método | Ruta | Acción |
+|---|---|---|
+| GET | `/api/solicitudes` | Solicitudes recibidas y enviadas |
+| POST | `/api/solicitudes` | Pedir acceso `{ "usuario": "jennifer" }` |
+| PUT | `/api/solicitudes/{id}/aceptar` | Aceptar (solo quien la recibe) |
+| PUT | `/api/solicitudes/{id}/rechazar` | Rechazar |
+| DELETE | `/api/solicitudes/{id}` | Cancelar, dejar de ver o quitar acceso |
+| GET | `/api/compartidas` | Personas que me dieron acceso |
+| GET | `/api/compartidas/{usuarioId}/tareas` | Tareas de esa persona (403 sin acceso) |
 
 Ejemplo de tarea:
 

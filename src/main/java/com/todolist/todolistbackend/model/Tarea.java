@@ -4,12 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 
 /**
- * Tarea registrada por el usuario.
- * Se guarda en la tabla "tareas" de la base de datos H2.
+ * Tarea registrada por un usuario. Cada tarea tiene un dueño.
  */
 @Entity
 @Table(name = "tareas")
@@ -25,4 +26,9 @@ public class Tarea {
     private String categoria;
 
     private boolean completada;
+
+    /** Dueño de la tarea. Solo él puede modificarla. */
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
 }
