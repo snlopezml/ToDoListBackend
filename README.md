@@ -67,6 +67,7 @@ Los errores responden con un JSON: `{ "mensaje": "..." }`
 | PUT | `/api/perfil/foto` | Subir foto `{ "foto": "<JPEG en Base64>" }` |
 | DELETE | `/api/perfil/foto` | Quitar foto |
 | PUT | `/api/perfil/contrasena` | Cambiar contraseña `{ "actual", "nueva" }` |
+| PUT | `/api/perfil/tema` | Guardar el tema de la cuenta `{ "tema": "CLARO" }` (SISTEMA, CLARO u OSCURO) |
 
 La contraseña nunca se puede consultar: se guarda cifrada con BCrypt y solo se puede cambiar.
 

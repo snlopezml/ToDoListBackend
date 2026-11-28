@@ -10,6 +10,7 @@ public record PerfilDto(
         String nombre,
         String foto,
         String creado,
+        String tema,
         long tareas,
         long completadas,
         long compartesCon,

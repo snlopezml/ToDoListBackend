@@ -6,6 +6,7 @@ import com.todolist.todolistbackend.dto.CambioContrasenaDto;
 import com.todolist.todolistbackend.dto.FotoDto;
 import com.todolist.todolistbackend.dto.NombreDto;
 import com.todolist.todolistbackend.dto.PerfilDto;
+import com.todolist.todolistbackend.dto.TemaDto;
 import com.todolist.todolistbackend.dto.UsuarioDto;
 import com.todolist.todolistbackend.model.EstadoSolicitud;
 import com.todolist.todolistbackend.model.Usuario;
@@ -53,6 +54,7 @@ public class PerfilController {
                 u.getNombre(),
                 u.getFoto(),
                 u.getCreado() == null ? null : u.getCreado().toString(),
+                u.getTema() == null ? "SISTEMA" : u.getTema(),
                 tareas.countByUsuario(u),
                 tareas.countByUsuarioAndCompletadaTrue(u),
                 solicitudes.countByDestinatarioAndEstado(u, EstadoSolicitud.ACEPTADA),
@@ -97,6 +99,20 @@ public class PerfilController {
         Usuario u = actual(yo);
         u.setFoto(null);
         return UsuarioDto.desde(usuarios.save(u));
+    }
+
+    /** Guarda el tema preferido de la cuenta. */
+    @PutMapping("/tema")
+    public ResponseEntity<Void> cambiarTema(@RequestAttribute(AutenticacionInterceptor.USUARIO) Usuario yo,
+                                            @RequestBody TemaDto datos) {
+        String tema = datos.tema() == null ? "" : datos.tema().trim().toUpperCase();
+        if (!java.util.List.of("SISTEMA", "CLARO", "OSCURO").contains(tema)) {
+            throw new ErrorApi(HttpStatus.BAD_REQUEST, "El tema debe ser SISTEMA, CLARO u OSCURO.");
+        }
+        Usuario u = actual(yo);
+        u.setTema(tema);
+        usuarios.save(u);
+        return ResponseEntity.noContent().build();
     }
 
     /** Cambia la contraseña. Hay que escribir la actual para confirmar que eres tú. */

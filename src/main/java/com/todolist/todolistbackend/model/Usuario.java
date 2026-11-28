@@ -38,6 +38,10 @@ public class Usuario {
     @Column(columnDefinition = "TEXT")
     private String foto;
 
+    /** Tema preferido de la app: SISTEMA, CLARO u OSCURO (cada cuenta tiene el suyo). */
+    @Column(length = 10)
+    private String tema;
+
     /** Fecha de registro. */
     private LocalDateTime creado;
 }
