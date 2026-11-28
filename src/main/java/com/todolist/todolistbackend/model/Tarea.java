@@ -1,4 +1,4 @@
-package com.todolist.todolistbackend;
+package com.todolist.todolistbackend.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,6 +7,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+/**
+ * Tarea registrada por el usuario.
+ * Se guarda en la tabla "tareas" de la base de datos H2.
+ */
 @Entity
 @Table(name = "tareas")
 @Data

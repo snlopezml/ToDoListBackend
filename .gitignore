@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Base de datos local (cada quien genera la suya) ###
+data/
+*.mv.db
+*.trace.db
