@@ -61,6 +61,27 @@ Consola web: `http://localhost:8080/h2-console`
 | Usuario | `sa` |
 | Contraseña | *(vacía)* |
 
+## Servidor en la nube
+
+Para que la app funcione con la computadora apagada, el backend se publica en un hosting con PostgreSQL.
+
+| Pieza | Servicio sugerido (plan gratuito) |
+|---|---|
+| Base de datos | [Neon](https://neon.tech) (PostgreSQL) |
+| Backend | [Render](https://render.com) (Web Service con el `Dockerfile` de este repo) |
+
+Variables de entorno en Render:
+
+| Variable | Ejemplo |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://HOST/neondb?sslmode=require` |
+| `DB_USER` | Usuario de Neon |
+| `DB_PASSWORD` | Contraseña de Neon |
+
+- En la PC no cambia nada: sin el perfil `prod`, sigue usando H2 y la consola `/h2-console`.
+- En la nube, los datos se consultan desde el **SQL Editor** de Neon (también desde el teléfono).
+- El plan gratuito de Render se suspende sin uso; la primera petición puede tardar cerca de un minuto.
+
 ## Tiempos de respuesta
 
 Cada petición a `/api/tareas` se registra en la consola con el formato:
