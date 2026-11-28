@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 /**
- * Registra cuánto tarda el servidor en responder cada petición a /api/tareas.
+ * Registra cuánto tarda el servidor en responder cada petición a la API (/api/...).
  * Formato en consola: TIEMPOS : METODO;RUTA;ESTADO;MILISEGUNDOS
  * Estos datos se usan para medir el tiempo de respuesta en la investigación.
  */
@@ -31,7 +31,7 @@ public class TiempoRespuestaFilter implements Filter {
         long ms = (System.nanoTime() - inicio) / 1_000_000;
 
         HttpServletRequest peticion = (HttpServletRequest) req;
-        if (peticion.getRequestURI().startsWith("/api/tareas")) {
+        if (peticion.getRequestURI().startsWith("/api/")) {
             int estado = ((HttpServletResponse) res).getStatus();
             log.info("{};{};{};{}", peticion.getMethod(), peticion.getRequestURI(), estado, ms);
         }
