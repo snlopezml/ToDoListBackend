@@ -8,6 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 /**
  * Persona registrada en la app. La contraseña se guarda cifrada (BCrypt), nunca en texto plano.
  */
@@ -31,4 +33,15 @@ public class Usuario {
     /** Contraseña cifrada con BCrypt. */
     @Column(nullable = false)
     private String contrasena;
+
+    /** Foto de perfil en JPEG codificado en Base64 (pequeña, la app la reduce antes de subirla). */
+    @Column(columnDefinition = "TEXT")
+    private String foto;
+
+    /** Tema preferido de la app: SISTEMA, CLARO u OSCURO (cada cuenta tiene el suyo). */
+    @Column(length = 10)
+    private String tema;
+
+    /** Fecha de registro. */
+    private LocalDateTime creado;
 }

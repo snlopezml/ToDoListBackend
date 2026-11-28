@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.Locale;
 
 /**
@@ -58,6 +59,7 @@ public class AuthController {
         nuevo.setUsuario(usuario);
         nuevo.setNombre(nombre);
         nuevo.setContrasena(cifrador.encode(datos.contrasena()));
+        nuevo.setCreado(LocalDateTime.now());
         nuevo = usuarios.save(nuevo);
 
         return new SesionDto(sesiones.abrir(nuevo), UsuarioDto.desde(nuevo));

@@ -15,4 +15,8 @@ public interface TareaRepository extends JpaRepository<Tarea, Long> {
     List<Tarea> findByUsuarioOrderByIdDesc(Usuario usuario);
 
     Optional<Tarea> findByIdAndUsuario(Long id, Usuario usuario);
+
+    long countByUsuario(Usuario usuario);
+
+    long countByUsuarioAndCompletadaTrue(Usuario usuario);
 }

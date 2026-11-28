@@ -58,6 +58,19 @@ Los errores responden con un JSON: `{ "mensaje": "..." }`
 | GET | `/api/auth/yo` | Datos del usuario actual |
 | POST | `/api/auth/salir` | Cerrar sesión |
 
+**Perfil**
+
+| Método | Ruta | Acción |
+|---|---|---|
+| GET | `/api/perfil` | Mis datos, foto y resumen (tareas, completadas, con quién comparto) |
+| PUT | `/api/perfil` | Cambiar nombre `{ "nombre": "..." }` |
+| PUT | `/api/perfil/foto` | Subir foto `{ "foto": "<JPEG en Base64>" }` |
+| DELETE | `/api/perfil/foto` | Quitar foto |
+| PUT | `/api/perfil/contrasena` | Cambiar contraseña `{ "actual", "nueva" }` |
+| PUT | `/api/perfil/tema` | Guardar el tema de la cuenta `{ "tema": "CLARO" }` (SISTEMA, CLARO u OSCURO) |
+
+La contraseña nunca se puede consultar: se guarda cifrada con BCrypt y solo se puede cambiar.
+
 **Tareas propias**
 
 | Método | Ruta | Acción | Respuestas |

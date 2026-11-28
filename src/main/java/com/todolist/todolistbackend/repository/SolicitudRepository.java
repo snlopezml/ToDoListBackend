@@ -19,5 +19,9 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
 
     Optional<Solicitud> findBySolicitanteAndDestinatario(Usuario solicitante, Usuario destinatario);
 
+    long countByDestinatarioAndEstado(Usuario destinatario, EstadoSolicitud estado);
+
+    long countBySolicitanteAndEstado(Usuario solicitante, EstadoSolicitud estado);
+
     boolean existsBySolicitanteAndDestinatarioAndEstado(Usuario solicitante, Usuario destinatario, EstadoSolicitud estado);
 }
